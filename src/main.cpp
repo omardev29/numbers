@@ -1,13 +1,41 @@
 #include <beat.hpp>
+#include <string>
+#include <vector>
 
-using std::scanf;
+inline void beat() { println("The number is beautiful"); }
 
 int main() {
-  print("===BEATIFUL NUMBER===");
+  println("===BEATIFUL NUMBER===");
   int num{};
-  scanf("Introduce the number: %4d", &num);
-  constexpr int arr[5] = {-1, -1, -1, -1, -1};
+  print("Introduce the number: ");
+  if (!input(num)) {
+    printerr("ugly or invalid input");
+    return 1;
+  }
+
+  if (num > 10000 || num < 0) {
+    println("The number is ugly");
+    return 0;
+  }
+
+  auto z = std::to_string(num);
+
+  std::vector<int> arr;
+
+  for (auto x : z) {
+    arr.push_back(x - '0');
+  }
+
   if (repeats(arr)) {
-    print("lol");
+    beat();
+    return 0;
+  } else if (stairs(arr)) {
+    beat();
+  } else if (round(arr, static_cast<int>(z.size()))) {
+    beat();
+  } else if (pattern(arr)) {
+    beat();
+  } else {
+    println("The number is ugly as fuck");
   }
 }
