@@ -1,4 +1,3 @@
-#include <algorithm>
 #include <cstdio>
 #include <format>
 #include <span>
@@ -47,15 +46,37 @@ inline bool repeats(std::span<const int> arr) {
   return true;
 }
 inline bool stairs(std::span<const int> arr) {
-  if (std::ranges::adjacent_find(arr, std::greater_equal<int>()) == arr.end())
-    return true;
+  int step = arr[1] - arr[0];
+  if (step != 1 && step != -1)
+    return false;
+  for (auto i{2u}; i < arr.size(); ++i)
+    if (arr[i] - arr[i - 1] != step)
+      return false;
+  return true;
+}
 
-  if (std::ranges::adjacent_find(arr, std::less_equal<>()) == arr.end())
+inline bool round(int num) {
+  //? 120 is beautiful
+  if ((num % 10) == 0) {
     return true;
+  }
 
   return false;
 }
 
-inline bool round(std::span<const int> arr, int digits) { return false; }
+inline bool pattern(std::span<const int> arr) {
+  if (arr.size() != 4)
+    return false;
+  const auto x = arr[0];
+  const auto y = arr[1];
+  const auto z = arr[2];
+  const auto w = arr[3];
 
-inline bool pattern(std::span<const int> arr) { return false; }
+  if (x == y && z == w) {
+    return true;
+  } else if (x == z && y == w) {
+    return true;
+  }
+
+  return false;
+}

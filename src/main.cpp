@@ -1,8 +1,12 @@
 #include <beat.hpp>
+#include <cstdlib>
 #include <string>
 #include <vector>
 
-inline void beat() { println("The number is beautiful"); }
+inline void beat() {
+  println("The number is beautiful");
+  std::exit(0);
+}
 
 int main() {
   println("===BEATIFUL NUMBER===");
@@ -26,12 +30,13 @@ int main() {
     arr.push_back(x - '0');
   }
 
-  if (repeats(arr)) {
+  if (arr.size() < 2) {
     beat();
-    return 0;
+  } else if (repeats(arr)) {
+    beat();
   } else if (stairs(arr)) {
     beat();
-  } else if (round(arr, static_cast<int>(z.size()))) {
+  } else if (round(num)) {
     beat();
   } else if (pattern(arr)) {
     beat();
